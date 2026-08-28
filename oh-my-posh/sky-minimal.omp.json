@@ -1,0 +1,218 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "final_space": true,
+  "streaming": 5000,
+  "async": true,
+  "upgrade": {
+    "source": "cdn",
+    "auto": false,
+    "notice": true
+  },
+  "maps": {
+    "user_name": {
+      "root": "root 󱖧",
+      "ryanyannelli": "Ryan"
+    }
+  },
+  "tooltips_action": "replace",
+  "tooltips": [
+    {
+      "type": "git",
+      "tips": ["git"],
+      "style": "diamond",
+      "foreground": "p:ink",
+      "background": "p:cyan",
+      "leading_diamond": "",
+      "trailing_diamond": "",
+      "cache": {
+        "duration": "1m",
+        "strategy": "folder"
+      },
+      "template": "{{ .UpstreamIcon }} {{ .RepoName }} {{ .HEAD }}",
+      "options": {
+        "fetch_status": true,
+        "fetch_upstream_icon": true
+      }
+    }
+  ],
+  "shell_integration": true,
+  "iterm_features": ["current_dir", "remote_host"],
+  "console_title_template": "{{ .Shell }} • {{ .Folder }}",
+  "palette": {
+    "sky": "#7CC4FF",
+    "sky-deep": "#2F7FBF",
+    "azure": "#1D5F94",
+    "cyan": "#57D9E3",
+    "mist": "#A8D8FF",
+    "ice": "#EAF6FF",
+    "ink": "#08131F",
+    "slate": "#16324A",
+    "muted": "#5F87A6",
+    "mint": "#7FE3C4",
+    "amber": "#F5C77E",
+    "rose": "#FF8A94"
+  },
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "os",
+          "style": "diamond",
+          "leading_diamond": "",
+          "trailing_diamond": "",
+          "foreground": "p:mist",
+          "background": "p:ink",
+          "template": " {{ if .WSL }}WSL {{ end }}{{ .Icon }} "
+        },
+        {
+          "type": "session",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:ice",
+          "background": "p:slate",
+          "template": " {{ .UserName }} {{ if .Root }} 󱖧{{ end }}"
+        },
+        {
+          "type": "path",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:ink",
+          "background": "p:sky",
+          "max_width": 64,
+          "template": " {{ .Path }} ",
+          "options": {
+            "style": "agnoster_short",
+            "max_depth": 3,
+            "home_icon": "",
+            "folder_separator_icon": "  ",
+            "hide_root_location": true
+          }
+        },
+        {
+          "type": "git",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:ink",
+          "background": "p:cyan",
+          "background_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}p:sky-deep{{ end }}",
+            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}p:rose{{ end }}",
+            "{{ if gt .Ahead 0 }}p:mint{{ end }}",
+            "{{ if gt .Behind 0 }}p:amber{{ end }}"
+          ],
+          "foreground_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}p:ice{{ end }}",
+            "{{ if gt .Ahead 0 }}p:ink{{ end }}",
+            "{{ if gt .Behind 0 }}p:ink{{ end }}"
+          ],
+          "template": " {{ .UpstreamIcon }}{{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }}  {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }}  {{ .Staging.String }}{{ end }} ",
+          "options": {
+            "fetch_status": true,
+            "fetch_upstream_icon": true,
+            "branch_icon": " ",
+            "branch_behind_icon": "↓",
+            "branch_ahead_icon": "↑",
+            "fetch_push_status": true,
+            "fetch_user": true
+          }
+        },
+        {
+          "type": "npm",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:ink",
+          "background": "p:mist",
+          "template": "  {{ .Major }}.{{ .Minor }} "
+        },
+        {
+          "type": "go",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:ink",
+          "background": "p:cyan",
+          "template": "  {{ .Full }} "
+        },
+        {
+          "type": "rust",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:ice",
+          "background": "p:azure",
+          "template": " {{ .Full }} "
+        },
+        {
+          "type": "php",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:ice",
+          "background": "p:sky-deep",
+          "template": "  {{ .Major }}.{{ .Minor }} "
+        },
+        {
+          "type": "executiontime",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "foreground": "p:ink",
+          "background": "p:amber",
+          "template": " {{ .FormattedMs }} ",
+          "options": {
+            "threshold": 500,
+            "style": "austin"
+          }
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "right",
+      "segments": [
+        {
+          "type": "time",
+          "style": "diamond",
+          "leading_diamond": "",
+          "trailing_diamond": "",
+          "foreground": "p:ice",
+          "background": "p:slate",
+          "template": "  {{ .CurrentDate | date .Format }} ",
+          "options": {
+            "time_format": "15:04"
+          }
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "p:sky",
+          "foreground_templates": ["{{ if gt .Code 0 }}p:rose{{ end }}"],
+          "template": "◇ ",
+          "options": { "always_enabled": true }
+        },
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "p:muted",
+          "template": "❯ "
+        }
+      ]
+    }
+  ],
+  "transient_prompt": {
+    "foreground": "p:sky",
+    "background": "transparent",
+    "template": "◇ ❯ "
+  },
+  "secondary_prompt": {
+    "foreground": "p:muted",
+    "background": "transparent",
+    "template": "· ❯ "
+  }
+}

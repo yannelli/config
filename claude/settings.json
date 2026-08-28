@@ -1,0 +1,153 @@
+{
+	"attribution": {
+		"commit": "",
+		"pr":     ""
+	},
+	"permissions": {
+		"defaultMode": "acceptEdits"
+	},
+	"model":                     "opus[1m]",
+	"disableClaudeAiConnectors": true,
+	"hooks": {
+		"PreToolUse": [
+			{
+				"matcher": "*",
+				"hooks": [
+					{
+						"type":    "command",
+						"command": "/usr/bin/env python3 \"$HOME/.config/agent-statusbar/agent-statusbar.py\" --agent claude",
+						"timeout": 5
+					}
+				]
+			}
+		],
+		"PostToolUse": [
+			{
+				"matcher": "*",
+				"hooks": [
+					{
+						"type":    "command",
+						"command": "/usr/bin/env python3 \"$HOME/.config/agent-statusbar/agent-statusbar.py\" --agent claude",
+						"timeout": 5
+					}
+				]
+			}
+		],
+		"SessionStart": [
+			{
+				"hooks": [
+					{
+						"type":    "command",
+						"command": "/usr/bin/env python3 \"$HOME/.config/agent-statusbar/agent-statusbar.py\" --agent claude",
+						"timeout": 5
+					}
+				]
+			}
+		],
+		"UserPromptSubmit": [
+			{
+				"hooks": [
+					{
+						"type":    "command",
+						"command": "/usr/bin/env python3 \"$HOME/.config/agent-statusbar/agent-statusbar.py\" --agent claude",
+						"timeout": 5
+					}
+				]
+			}
+		],
+		"Stop": [
+			{
+				"hooks": [
+					{
+						"type":    "command",
+						"command": "/usr/bin/env python3 \"$HOME/.config/agent-statusbar/agent-statusbar.py\" --agent claude",
+						"timeout": 5
+					}
+				]
+			}
+		],
+		"SubagentStop": [
+			{
+				"hooks": [
+					{
+						"type":    "command",
+						"command": "/usr/bin/env python3 \"$HOME/.config/agent-statusbar/agent-statusbar.py\" --agent claude",
+						"timeout": 5
+					}
+				]
+			}
+		],
+		"PreCompact": [
+			{
+				"hooks": [
+					{
+						"type":    "command",
+						"command": "/usr/bin/env python3 \"$HOME/.config/agent-statusbar/agent-statusbar.py\" --agent claude",
+						"timeout": 5
+					}
+				]
+			}
+		],
+		"SessionEnd": [
+			{
+				"hooks": [
+					{
+						"type":    "command",
+						"command": "/usr/bin/env python3 \"$HOME/.config/agent-statusbar/agent-statusbar.py\" --agent claude",
+						"timeout": 5
+					}
+				]
+			}
+		]
+	},
+	"enableArtifact":  false,
+	"enableWorkflows": true,
+	"statusLine": {
+		"type":    "command",
+		"command": "bash ~/.claude/statusline-command.sh"
+	},
+	"enabledPlugins": {
+		"claude-md-management@claude-plugins-official": true,
+		"code-simplifier@claude-plugins-official":      true,
+		"commit-commands@claude-plugins-official":      true,
+		"context7@claude-plugins-official":             true,
+		"feature-dev@claude-plugins-official":          true,
+		"gitkraken-hooks@gitkraken":                    true,
+		"hookify@claude-plugins-official":              false,
+		"linear@claude-plugins-official":               true,
+		"notion@claude-plugins-official":               false,
+		"playground@claude-plugins-official":           false,
+		"playwright@claude-plugins-official":           true,
+		"project-artifact@claude-plugins-official":     true,
+		"pyright-lsp@claude-plugins-official":          false,
+		"redis-development@claude-plugins-official":    false,
+		"resend@claude-plugins-official":               false,
+		"session-report@claude-plugins-official":       true,
+		"supabase@claude-plugins-official":             false,
+		"swift-lsp@claude-plugins-official":            false,
+		"typescript-lsp@claude-plugins-official":       true,
+		"vercel@claude-plugins-official":               false
+	},
+	"effortLevel":                       "xhigh",
+	"promptSuggestionEnabled":           false,
+	"awaySummaryEnabled":                false,
+	"askUserQuestionTimeout":            "10m",
+	"tui":                               "fullscreen",
+	"skipDangerousModePermissionPrompt": true,
+	"skipWorkflowUsageWarning":          true,
+	"theme":                             "auto",
+	"editorMode":                        "normal",
+	"verbose":                           false,
+	"preferredNotifChannel":             "auto",
+	"remoteControlAtStartup":            true,
+	"inputNeededNotifEnabled":           true,
+	"agentPushNotifEnabled":             true,
+	"extraKnownMarketplaces": {
+		"gitkraken": {
+			"source": {
+				"path":   "$HOME/.claude/plugins/marketplaces/gitkraken",
+				"source": "directory"
+			}
+		}
+	}
+}

@@ -1,0 +1,50 @@
+# Boot splash. Must stay first: it starts the animation in the background so
+# everything below runs underneath it, and a precmd hook closes it before the
+# first prompt. Guarded to interactive top-level iTerm shells only.
+#source "$HOME/.config/zsh/plugins/yannelli-boot/yannelli-boot.plugin.zsh"
+
+# Firecrawl MCP
+export FIRECRAWL_API_KEY="<REDACTED>"
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
+[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
+
+export PATH="/Applications/Cursor.app/Contents/Resources/app/bin:$PATH"
+
+[[ -n $ITERM_SESSION_ID ]] && export LC_ITERM_SESSION_ID="$ITERM_SESSION_ID"
+
+alias cursor='agent'
+
+export PATH="$HOME/.local/bin:$PATH"
+
+# Composer global bins (cpx, etc). composer home is the legacy ~/.composer here.
+export PATH="$HOME/.composer/vendor/bin:$PATH"
+
+alias e='zed'
+alias nano='nano -m'
+
+source "$HOME/.config/zsh/cracked.zsh"
+
+source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+# oh-my-posh: only in iTerm2
+if [ "$TERM_PROGRAM" = "iTerm.app" ]; then
+  eval "$(oh-my-posh init zsh --config "$HOME/.config/oh-my-posh/claude-minimal.omp.json")"
+fi
+
+test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
+
+# >>> grok installer >>>
+export PATH="$HOME/.grok/bin:$PATH"
+# <<< grok installer <<<
+
+# Added by Antigravity CLI installer
+export PATH="$HOME/.local/bin:$PATH"
+
+# Completion styles. Must stay after the compinit above.
+source "$HOME/.config/zsh/completion.zsh"
+
+# Agent status bar chrome (iTerm2 profile swap + hook-fed user vars).
+source "$HOME/.config/zsh/agent-statusbar.zsh"
+export PATH="/opt/homebrew/opt/libpq/bin:$PATH"

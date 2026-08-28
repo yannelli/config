@@ -1,0 +1,14 @@
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[user]
+	name = Ryan Yannelli
+	email = ryanyannelli@gmail.com
+	signingKey = <REDACTED>
+[commit]
+	gpgSign = true
+[tag]
+	forceSignAnnotated = true

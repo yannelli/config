@@ -1,109 +1,74 @@
 # Repository Guide
 
-The tracked repository holds configuration for OpenCode, a local CLI proxy, and Claude Code status lines. It has no tracked package manifests, install scripts, repository-provided build or test commands, README, or contributing guide.
+This repo publishes a curated subset of the machine's configuration, one
+directory per application. It is public.
 
-Work from the repository root. Inspect the files that exist, validate only what has a supported local check, and avoid inventing setup or startup steps.
+Work from the repository root. There is no package manifest, no build, and no
+test suite.
 
-## Inspect The Configuration
+## Before Anything Else
 
-```sh
-git status --short
-sed -n '1,240p' opencode.json
-sed -n '1,200p' cliproxyapi.conf
-```
+Read `skills/config-sync/SKILL.md`. It is the operating procedure for this
+repo. `./sync.sh install-skill` installs it into `~/.claude/skills/` and
+`~/.codex/skills/`.
 
-Begin with `git status --short` so you can preserve unrelated work. Read the configuration before changing it. Several paths referenced by `opencode.json` are currently missing:
+## Layout
 
-- `AGENTS.md`
-- `CONTRIBUTING.md`
-- `docs/guidelines.md`
-- `.cursor/rules/*.md`
+`manifest` declares every synced path and its direction. `sync.sh` reads it and
+touches nothing else. Adding a config means adding a manifest line rather than
+copying a file by hand.
 
-Treat these as unresolved references. Do not describe them as available project guidance.
+Modes are `both`, portable and syncing both ways, and `collect`, machine to
+repo only for files carrying an absolute path or per-host state. Use `collect`
+when unsure.
 
-Run the checks supported by the files in this repository:
-
-```sh
-python3 -m json.tool .claude/claude-statusline.omp.json >/dev/null
-python3 -m py_compile .claude/statusline.py .claude/lifetime-cost.py
-bash -n .claude/statusline-command.sh
-```
-
-Do not validate `opencode.json` with `python3 -m json.tool`. The file uses JSONC-like syntax, including trailing commas, despite its `.json` extension.
-
-There is no repository command for validating `opencode.json`. OpenCode itself loads the configuration when it starts and rejects invalid configuration. After changing `opencode.json`, quit and restart OpenCode. Use the current schema at <https://opencode.ai/config.json> when checking field names and shapes.
-
-## OpenCode Configuration
+## Checks
 
 ```sh
-sed -n '1,240p' opencode.json
+./sync.sh status
+./sync.sh scan
+bash -n sync.sh
+python3 -m py_compile claude/statusline.py claude/lifetime-cost.py \
+  agent-statusbar/agent-statusbar.py agent-statusbar/gen-iterm-profile.py \
+  zsh/plugins/yannelli-boot/splash.py
+bash -n claude/statusline-command.sh
+zsh -n zsh/zshrc zsh/cracked.zsh zsh/completion.zsh zsh/agent-statusbar.zsh
+python3 -m json.tool claude/claude-omp.json >/dev/null
+python3 -m json.tool oh-my-posh/claude-minimal.omp.json >/dev/null
 ```
 
-`opencode.json` is the project OpenCode configuration. It declares the published OpenCode schema and currently configures:
+`opencode/opencode.jsonc` and `zed/settings.json` are JSONC. They carry
+comments and trailing commas, so `python3 -m json.tool` rejects them and that
+is expected. Each app validates its own file on startup. Check OpenCode field
+names against the current schema at <https://opencode.ai/config.json>, then
+restart.
 
-- `zsh` as the shell.
-- A local provider named `cli`.
-- `http://localhost:8317/v1` as the `cli` provider base URL.
-- The `opencode-goal-plugin` plugin.
-- A `goal` command using the `build` agent.
-- A remote `context7` MCP server at `https://mcp.context7.com/mcp/oauth`.
+`cliproxyapi/config.yaml` is a reference copy with no local counterpart and no
+manifest entry. Nothing here starts the proxy.
 
-Keep the `$schema` declaration when editing this file. Preserve fields outside the requested change. Confirm uncertain options against the current official schema, then restart OpenCode to load the result.
-
-## CLI Proxy Configuration
-
-```sh
-sed -n '1,200p' cliproxyapi.conf
-```
-
-`cliproxyapi.conf` is the CLI proxy configuration. It sets the proxy port to `8317`, matching the port used by the local `cli` provider in `opencode.json`.
-
-This repository does not contain a command or script for starting the proxy. Keep documentation limited to the configuration that can be inspected here.
-
-## Claude Status Lines
-
-```sh
-bash -n .claude/statusline-command.sh
-python3 -m py_compile .claude/statusline.py .claude/lifetime-cost.py
-python3 -m json.tool .claude/claude-statusline.omp.json >/dev/null
-```
-
-`.claude/statusline-command.sh` accepts Claude Code JSON and feeds it to `oh-my-posh`. It also invokes `.claude/lifetime-cost.py` through paths under `$HOME/.claude`.
-
-These are repository files. There is no installer here, and nothing in this repository proves they are copied into `$HOME/.claude` automatically. Keep repository paths and home-directory paths distinct when changing or documenting the script.
-
-`.claude/statusline.py` is a separate Python status line implementation. Check it independently rather than assuming it follows the shell wrapper.
-
-## Lifetime Cost Estimate
-
-```sh
-python3 .claude/lifetime-cost.py
-```
-
-`.claude/lifetime-cost.py` scans `~/.claude/projects/**/*.jsonl` and prints an estimated lifetime total. Describe the output as an estimate. It is not a billing statement or an authoritative account balance.
+`claude/lifetime-cost.py` scans `~/.claude/projects/**/*.jsonl` and prints an
+estimate rather than a billing figure.
 
 ## House Rules
 
 ### Design
 
-Write simple, boring units that do one job.
-
-Inject dependencies rather than hiding them behind global state or implicit construction. Prefer composition when behavior needs to be combined. Add an abstraction only when the current change requires it. Do not build speculative extension points for possible future work.
+Write simple, boring units that do one job. Inject dependencies rather than
+hiding them behind global state. Add an abstraction only when the current
+change requires it.
 
 ### Names And Comments
 
-Names must carry meaning. Choose names that explain the role, value, or behavior without requiring a nearby comment.
-
-Use comments only to explain constraints, tradeoffs, or why a decision exists. Do not use comments to restate what the code already says.
+Names must carry meaning. Use comments for constraints, tradeoffs, and why a
+decision exists, never to restate what the code already says.
 
 ### Pull Requests
 
-Keep each pull request small and focused on one purpose.
-
-When work is blocked or contains multiple concerns, sequence it into separate pull requests. State the required ordering so reviewers know which change must land first.
+One purpose per pull request. When work is blocked or spans concerns, sequence
+it and state the required ordering.
 
 ### Sources
 
-Trust current official documentation over memory. Configuration formats, tool behavior, and supported options can change.
-
-When searching the web for technical guidance, include `2026` in the search query. Verify the result against the current official documentation before applying it.
+Trust current official documentation over memory. When searching the web for
+technical guidance, include `2026` in the query and verify against official
+docs before applying.

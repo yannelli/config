@@ -1,0 +1,39 @@
+# What sync.sh moves, and in which directions.
+#
+#   mode   repo path                local path
+#
+#   both      collect and install
+#   collect   collect only, never written back to the machine. Use for files
+#             that redaction rewrites or that carry machine-local state.
+#
+# A trailing / on both paths means "sync the directory".
+# Blank lines and # comments are ignored.
+
+both     zsh/cracked.zsh                      ~/.config/zsh/cracked.zsh
+both     zsh/completion.zsh                   ~/.config/zsh/completion.zsh
+both     zsh/agent-statusbar.zsh              ~/.config/zsh/agent-statusbar.zsh
+both     zsh/plugins/yannelli-boot/           ~/.config/zsh/plugins/yannelli-boot/
+collect  zsh/zshrc                            ~/.zshrc
+
+both     agent-statusbar/                     ~/.config/agent-statusbar/
+
+both     oh-my-posh/claude-minimal.omp.json   ~/.config/oh-my-posh/claude-minimal.omp.json
+both     oh-my-posh/sky-minimal.omp.json      ~/.config/oh-my-posh/sky-minimal.omp.json
+
+both     claude/CLAUDE.md                     ~/.claude/CLAUDE.md
+both     claude/statusline.py                 ~/.claude/statusline.py
+both     claude/statusline-command.sh         ~/.claude/statusline-command.sh
+both     claude/lifetime-cost.py              ~/.claude/lifetime-cost.py
+both     claude/claude-omp.json               ~/.claude/claude-omp.json
+both     claude/agents/                       ~/.claude/agents/
+collect  claude/settings.json                 ~/.claude/settings.json
+
+both     codex/hooks.json                     ~/.codex/hooks.json
+both     codex/agents/                        ~/.codex/agents/
+
+collect  opencode/opencode.jsonc              ~/.config/opencode/opencode.jsonc
+
+both     git/ignore                           ~/.config/git/ignore
+collect  git/gitconfig                        ~/.gitconfig
+
+both     zed/settings.json                    ~/.config/zed/settings.json
